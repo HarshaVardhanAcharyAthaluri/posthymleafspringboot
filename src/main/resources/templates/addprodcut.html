@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Product Form</title>
+    <style>
+        form {
+            width: 300px;
+            margin:  auto;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+        button{
+            width: 60%;
+            padding: 8px;
+            margin: 0px 71px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center">Add Product</h2>
+
+<form method="post" action="/save">
+
+    <input type="number" placeholder="Product ID" name="pid" th:value="${prod.pid}"/>
+
+    <input type="text" placeholder="Product Name" name="name" th:value="${prod.name}"/>
+
+    <input type="number" placeholder="Price" name="price" th:value="${prod.price}"/>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

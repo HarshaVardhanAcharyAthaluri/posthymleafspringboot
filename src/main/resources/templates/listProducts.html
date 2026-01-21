@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            padding: 15px;
+            background: teal;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        table {
+            border-collapse: collapse;
+            background: white;
+            min-width: 600px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: teal;
+        }
+        .optbutton{
+            width: 30%;
+            margin: 5px;
+        }
+        .addprodcut{
+            margin: 15px 720px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>POS DASH_BOARD</h2>
+</div>
+<div class="addprodcut"><button>ADD NEW</button></div>
+<div class="container">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>price</th>
+            <th>OPTIONS</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="product : ${productList}">
+            <td th:text="${product.pid}"></td>
+            <td th:text="${product.name}"></td>
+            <td th:text="${product.price}"></td>
+            <td><button class="optbutton"><a th:href="@{/update/{id}(id=${product.pid})}">UPDATE</a></button><button class="optbutton"><a th:href="@{/delete(id=${product.pid})}">DELETE</a></button></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
+
+</body>
+</html>
